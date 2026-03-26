@@ -1,4 +1,4 @@
 package ufrn.br.projetotarefas.domain;
 
-public class Usuario {
+public record Usuario(long l, String administrador, String email) {
 }

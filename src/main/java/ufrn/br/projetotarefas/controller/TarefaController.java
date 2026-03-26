@@ -2,6 +2,7 @@ package ufrn.br.projetotarefas.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ufrn.br.projetotarefas.service.TarefaService;
@@ -12,8 +13,11 @@ import java.io.IOException;
 @RestController
 public class TarefaController {
 
-    // O Controller depende do Service, nunca do Repository diretamente
-    private final TarefaService tarefaService = new TarefaService();
+    private TarefaService tarefaService;
+
+    public TarefaController(TarefaService tarefaService) {
+        this.tarefaService = tarefaService;
+    }
 
     @RequestMapping("/tarefas")
     public void gerenciar(HttpServletRequest request, HttpServletResponse response) throws IOException {

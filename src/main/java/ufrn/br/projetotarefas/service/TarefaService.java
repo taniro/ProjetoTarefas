@@ -1,13 +1,21 @@
 package ufrn.br.projetotarefas.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import ufrn.br.projetotarefas.domain.Tarefa;
 import ufrn.br.projetotarefas.repository.TarefaRepository;
 
 import java.util.List;
 
+@Service
 public class TarefaService {
 
-    private final TarefaRepository repository = new TarefaRepository();
+    private TarefaRepository repository;
+
+    public TarefaService(TarefaRepository repository) {
+        this.repository = repository;
+    }
 
     public void criar(String texto){
         //Validar regra de negócio
